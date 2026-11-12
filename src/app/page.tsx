@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface Todo {
   id: number;
@@ -12,6 +12,26 @@ export default function Home() {
   const [todo, setTodo] = useState("");
 
   const [todos, setTodos] = useState<Todo[]>([]);
+
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    const savedTodos = localStorage.getItem("todos");
+
+    if (savedTodos) {
+      setTodos(JSON.parse(savedTodos));
+    }
+
+    setIsLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaded) {
+      return;
+    }
+
+    localStorage.setItem("todos", JSON.stringify(todos));
+  }, [todos, isLoaded]);
 
   function addTodo() {
     if (todo.trim() === "") {
