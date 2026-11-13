@@ -1,12 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-
-interface Todo {
-  id: number;
-  text: string;
-  completed: boolean;
-}
+import TodoForm from "@/components/TodoForm";
+import TodoList from "@/components/TodoList";
+import type { Todo } from "@/types/todo";
 
 export default function Home() {
   const [todo, setTodo] = useState("");
@@ -52,7 +49,7 @@ export default function Home() {
     setTodos(
       todos.map((todo) =>
         todo.id === id
-          ? {...todo, completed: !todo.completed}
+          ? { ...todo, completed: !todo.completed }
           : todo
         )
     );
@@ -66,32 +63,17 @@ export default function Home() {
     <main>
       <h1>Min Todo-app</h1>
 
-      <input
-        type="text"
-        placeholder="Skriv en uppgift..."
-        value={todo}
-        onChange={(event) => setTodo(event.target.value)}
+      <TodoForm
+        todo={todo}
+        setTodo={setTodo}
+        addTodo={addTodo}
       />
 
-      <button onClick={addTodo}>
-      Lägg till
-      </button>
-
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id}>
-            {todo.text} - {todo.completed ? "Klar" : "Inte klar"}
-
-            <button onClick={() => completeTodo(todo.id)}>
-              {todo.completed ? "Ångra" : "Markera som klar"}
-            </button>
-
-            <button onClick={() => removeTodo(todo.id)}>
-              Ta bort
-            </button>
-          </li>
-        ))}
-      </ul>
+      <TodoList
+        todos={todos}
+        onToggle={completeTodo}
+        onRemove={removeTodo}
+      />
     </main>
   );
 }
