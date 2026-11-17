@@ -70,4 +70,54 @@ describe("Home page", () => {
 
     expect(screen.queryByText(/Buy groceries/)).not.toBeInTheDocument();
   });
+
+  it("should not allow the user to add an empty todo", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    await user.click(
+      screen.getByRole("button", { name: "Lägg till" })
+    );
+
+    expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
+  });
+
+  it("should load todos from localStorage", () => {
+    const savedTodos = [
+      {
+        id: 1,
+        text: "Buy groceries",
+        completed: false,
+      },
+    ];
+
+    localStorage.setItem("todos", JSON.stringify(savedTodos));
+
+    render(<Home />);
+
+    expect(screen.getByText(/Buy groceries/)).toBeInTheDocument();
+  });
+
+  it("should save todos to localStorage", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    await user.type(
+      screen.getByPlaceholderText("Skriv en uppgift..."),
+      "Buy groceries"
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: "Lägg till" })
+    );
+
+    const savedTodos = JSON.parse(
+      localStorage.getItem("todos") || "[]"
+    );
+
+    expect(savedTodos).toHaveLength(1);
+    expect(savedTodos[0].text).toBe("Buy groceries");
+  });
 });
