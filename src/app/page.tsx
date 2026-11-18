@@ -10,6 +10,8 @@ export default function Home() {
 
   const [todos, setTodos] = useState<Todo[]>([]);
 
+  const [filter, setFilter] = useState<"all" | "completed" | "active">("all");
+
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -29,6 +31,20 @@ export default function Home() {
 
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos, isLoaded]);
+
+  const filteredTodos = todos
+    .filter((todo) => {
+      if (filter === "completed") {
+        return todo.completed;
+      }
+
+      if (filter === "active") {
+        return !todo.completed;
+      }
+
+      return true;
+    })
+    .sort((a, b) => Number(b.completed) - Number(a.completed));
 
   function addTodo() {
     if (todo.trim() === "") {
@@ -51,7 +67,7 @@ export default function Home() {
         todo.id === id
           ? { ...todo, completed: !todo.completed }
           : todo
-        )
+      )
     );
   }
 
@@ -69,8 +85,14 @@ export default function Home() {
         addTodo={addTodo}
       />
 
+      <div>
+        <button onClick={() => setFilter("all")}>Alla</button>
+        <button onClick={() => setFilter("completed")}>Avklarade</button>
+        <button onClick={() => setFilter("active")}>Ej avklarade</button>
+      </div>
+
       <TodoList
-        todos={todos}
+        todos={filteredTodos}
         onToggle={completeTodo}
         onRemove={removeTodo}
       />

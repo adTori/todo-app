@@ -120,4 +120,115 @@ describe("Home page", () => {
     expect(savedTodos).toHaveLength(1);
     expect(savedTodos[0].text).toBe("Buy groceries");
   });
+
+
+  it("should only show completed todos when the completed filter is selected", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    const input = screen.getByPlaceholderText("Skriv en uppgift...");
+
+    await user.type(input, "Buy groceries");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    await user.type(input, "Walk dog");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    const completeButtons = screen.getAllByRole("button", {
+      name: "Markera som klar",
+    });
+
+    await user.click(completeButtons[0]);
+
+    await user.click(
+      screen.getByRole("button", { name: "Avklarade" })
+    );
+
+    expect(screen.getByText(/Buy groceries - Klar/)).toBeInTheDocument();
+    expect(screen.queryByText(/Walk dog/)).not.toBeInTheDocument();
+  });
+
+
+  it("should only show active todos when the active filter is selected", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    const input = screen.getByPlaceholderText("Skriv en uppgift...");
+
+    await user.type(input, "Buy groceries");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    await user.type(input, "Walk dog");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    const completeButtons = screen.getAllByRole("button", {
+      name: "Markera som klar",
+    });
+
+    await user.click(completeButtons[0]);
+
+    await user.click(
+      screen.getByRole("button", { name: "Ej avklarade" })
+    );
+
+    expect(screen.getByText(/Walk dog/)).toBeInTheDocument();
+    expect(screen.queryByText(/Buy groceries/)).not.toBeInTheDocument();
+  });
+
+
+  it("should show all todos when the all filter is selected", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    const input = screen.getByPlaceholderText("Skriv en uppgift...");
+
+    await user.type(input, "Buy groceries");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    await user.type(input, "Walk dog");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    await user.click(
+      screen.getAllByRole("button", { name: "Markera som klar" })[0]
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: "Avklarade" })
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: "Alla" })
+    );
+
+    expect(screen.getByText(/Buy groceries/)).toBeInTheDocument();
+    expect(screen.getByText(/Walk dog/)).toBeInTheDocument();
+  });
+
+  it("should show completed todos before active todos", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    const input = screen.getByPlaceholderText("Skriv en uppgift...");
+
+    await user.type(input, "Buy groceries");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    await user.type(input, "Walk dog");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    await user.click(
+      screen.getAllByRole("button", { name: "Markera som klar" })[1]
+    );
+
+    const todos = screen.getAllByRole("listitem");
+
+    expect(todos[0]).toHaveTextContent("Walk dog");
+    expect(todos[1]).toHaveTextContent("Buy groceries");
+  });
+
+
 });
