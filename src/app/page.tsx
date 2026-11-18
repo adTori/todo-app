@@ -80,6 +80,14 @@ export default function Home() {
     setTodos(todos.filter((todo) => todo.id !== id));
   }
 
+  function updateTodo(id: number, newText: string) {
+    setTodos(
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, text: newText } : todo
+      )
+    );
+  }
+
   return (
     <main>
       <h1>Min Todo-app</h1>
@@ -107,6 +115,7 @@ export default function Home() {
         todos={filteredTodos}
         onToggle={completeTodo}
         onRemove={removeTodo}
+        onUpdate={updateTodo}
       />
     </main>
   );

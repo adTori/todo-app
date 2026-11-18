@@ -5,12 +5,14 @@ interface TodoListProps {
   todos: Todo[];
   onToggle: (id: number) => void;
   onRemove: (id: number) => void;
+  onUpdate: (id: number, newText: string) => void;
 }
 
 export default function TodoList({
   todos,
   onToggle,
   onRemove,
+  onUpdate,
 }: TodoListProps) {
   return (
     <ul>
@@ -20,6 +22,7 @@ export default function TodoList({
           todo={todo}
           onToggle={onToggle}
           onRemove={onRemove}
+          onUpdate={onUpdate}
         />
       ))}
     </ul>

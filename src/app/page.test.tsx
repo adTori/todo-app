@@ -259,4 +259,113 @@ describe("Home page", () => {
     expect(screen.queryByText(/Walk dog/)).not.toBeInTheDocument();
   });
 
+  it("should have an edit button for each todo", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    const input = screen.getByPlaceholderText("Skriv en uppgift...");
+
+    await user.type(input, "Buy groceries");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    expect(
+      screen.getByRole("button", { name: "Redigera Buy groceries" })
+    ).toBeInTheDocument();
+  });
+
+  it("should show an input when the edit button is clicked", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    const todoInput = screen.getByPlaceholderText("Skriv en uppgift...");
+
+    await user.type(todoInput, "Buy groceries");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    await user.click(
+      screen.getByRole("button", { name: "Redigera Buy groceries" })
+    );
+
+    expect(
+      screen.getByRole("textbox", { name: "Redigera Buy groceries" })
+    ).toBeInTheDocument();
+  });
+
+  it("should save the updated todo text", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    const todoInput = screen.getByPlaceholderText("Skriv en uppgift...");
+
+    await user.type(todoInput, "Buy groceries");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    await user.click(
+      screen.getByRole("button", { name: "Redigera Buy groceries" })
+    );
+
+    const editInput = screen.getByRole("textbox", {
+      name: "Redigera Buy groceries",
+    });
+
+    await user.clear(editInput);
+    await user.type(editInput, "Buy milk");
+
+    await user.click(screen.getByRole("button", { name: "Spara" }));
+
+    expect(screen.getByText(/Buy milk/)).toBeInTheDocument();
+    expect(screen.queryByText(/Buy groceries/)).not.toBeInTheDocument();
+  });
+
+  it("should cancel editing and keep the original todo text", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    const todoInput = screen.getByPlaceholderText("Skriv en uppgift...");
+
+    await user.type(todoInput, "Buy groceries");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    await user.click(
+      screen.getByRole("button", { name: "Redigera Buy groceries" })
+    );
+
+    const editInput = screen.getByRole("textbox", {
+      name: "Redigera Buy groceries",
+    });
+
+    await user.clear(editInput);
+    await user.type(editInput, "Buy milk");
+
+    await user.click(screen.getByRole("button", { name: "Avbryt" }));
+
+    expect(screen.getByText(/Buy groceries/)).toBeInTheDocument();
+    expect(screen.queryByText(/Buy milk/)).not.toBeInTheDocument();
+  });
+
+  it("should only show save and cancel buttons while editing", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    const todoInput = screen.getByPlaceholderText("Skriv en uppgift...");
+
+    await user.type(todoInput, "Buy groceries");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    expect(screen.queryByRole("button", { name: "Spara" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Avbryt" })).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: "Redigera Buy groceries" })
+    );
+
+    expect(screen.getByRole("button", { name: "Spara" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Avbryt" })).toBeInTheDocument();
+  });
+
 });
