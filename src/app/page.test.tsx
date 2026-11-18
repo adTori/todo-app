@@ -230,5 +230,33 @@ describe("Home page", () => {
     expect(todos[1]).toHaveTextContent("Buy groceries");
   });
 
+  it("should have a search input", () => {
+    render(<Home />);
+
+    expect(
+      screen.getByPlaceholderText("Sök efter uppgift...")
+    ).toBeInTheDocument();
+  });
+
+  it("should filter todos based on the search text", async () => {
+    const user = userEvent.setup();
+
+    render(<Home />);
+
+    const todoInput = screen.getByPlaceholderText("Skriv en uppgift...");
+
+    await user.type(todoInput, "Buy groceries");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    await user.type(todoInput, "Walk dog");
+    await user.click(screen.getByRole("button", { name: "Lägg till" }));
+
+    const searchInput = screen.getByPlaceholderText("Sök efter uppgift...");
+
+    await user.type(searchInput, "Buy");
+
+    expect(screen.getByText(/Buy groceries/)).toBeInTheDocument();
+    expect(screen.queryByText(/Walk dog/)).not.toBeInTheDocument();
+  });
 
 });

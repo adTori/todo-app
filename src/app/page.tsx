@@ -14,6 +14,8 @@ export default function Home() {
 
   const [isLoaded, setIsLoaded] = useState(false);
 
+  const [searchText, setSearchText] = useState("");
+
   useEffect(() => {
     const savedTodos = localStorage.getItem("todos");
 
@@ -44,6 +46,9 @@ export default function Home() {
 
       return true;
     })
+    .filter((todo) =>
+      todo.text.toLowerCase().includes(searchText.toLowerCase())
+    )
     .sort((a, b) => Number(b.completed) - Number(a.completed));
 
   function addTodo() {
@@ -83,6 +88,13 @@ export default function Home() {
         todo={todo}
         setTodo={setTodo}
         addTodo={addTodo}
+      />
+
+      <input
+        type="text"
+        placeholder="Sök efter uppgift..."
+        value={searchText}
+        onChange={(event) => setSearchText(event.target.value)}
       />
 
       <div>
