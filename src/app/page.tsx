@@ -111,10 +111,27 @@ export default function Home() {
         onChange={(event) => setSearchText(event.target.value)}
       />
 
-      <div>
-        <button onClick={() => setFilter("all")}>Alla</button>
-        <button onClick={() => setFilter("completed")}>Avklarade</button>
-        <button onClick={() => setFilter("active")}>Ej avklarade</button>
+      <div className="todo-filters">
+        <button
+          className={filter === "all" ? "filter-button active" : "filter-button"}
+          onClick={() => setFilter("all")}
+        >
+          Alla
+        </button>
+
+        <button
+          className={filter === "completed" ? "filter-button active" : "filter-button"}
+          onClick={() => setFilter("completed")}
+        >
+          Avklarade
+        </button>
+
+        <button
+          className={filter === "active" ? "filter-button active" : "filter-button"}
+          onClick={() => setFilter("active")}
+        >
+          Ej avklarade
+        </button>
       </div>
 
       <TodoList

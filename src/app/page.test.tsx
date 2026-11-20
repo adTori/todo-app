@@ -45,7 +45,7 @@ describe("Home page", () => {
       screen.getAllByRole("button", { name: "Markera som klar" })[0]
     );
 
-    expect(screen.getByText(/Buy groceries - Klar/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ångra" })).toBeInTheDocument();
   });
 
   it("should allow the user to remove a todo", async () => {
@@ -145,7 +145,7 @@ describe("Home page", () => {
       screen.getByRole("button", { name: "Avklarade" })
     );
 
-    expect(screen.getByText(/Buy groceries - Klar/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ångra" })).toBeInTheDocument();
     expect(screen.queryByText(/Walk dog/)).not.toBeInTheDocument();
   });
 

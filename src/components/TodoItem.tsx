@@ -1,4 +1,3 @@
-
 import type { Todo } from "@/types/todo";
 import { useState } from "react";
 
@@ -28,10 +27,20 @@ export default function TodoItem({
           onChange={(event) => setEditedText(event.target.value)}
         />
       ) : (
-        <>
-          {todo.text} - {todo.completed ? "Klar" : "Inte klar"}
-        </>
+        <span className={todo.completed ? "todo-text completed" : "todo-text"}>
+          {todo.text}
+        </span>
       )}
+
+      <label className="todo-checkbox">
+        <input
+          type="checkbox"
+          checked={todo.completed}
+          onChange={() => onToggle(todo.id)}
+          aria-label={`Markera ${todo.text} som klar`}
+        />
+        <span className="todo-checkbox-box"></span>
+      </label>
 
       <button onClick={() => onToggle(todo.id)}>
         {todo.completed ? "Ångra" : "Markera som klar"}
