@@ -104,14 +104,22 @@ export default function Home() {
         addTodo={addTodo}
       />
 
-      <input
-        type="text"
-        placeholder="Sök efter uppgift..."
-        value={searchText}
-        onChange={(event) => setSearchText(event.target.value)}
-      />
+      <div className="todo-search">
+        <label htmlFor="todo-search">
+          Sök bland dina uppgifter
+        </label>
 
-      <div className="todo-filters">
+        <input
+          id="todo-search"
+          type="text"
+          placeholder="Sök efter uppgift..."
+          value={searchText}
+          onChange={(event) => setSearchText(event.target.value)}
+        />
+      </div>
+
+      <fieldset className="todo-filters">
+        <legend>Filtrera uppgifter</legend>
         <button
           className={filter === "all" ? "filter-button active" : "filter-button"}
           onClick={() => setFilter("all")}
@@ -132,7 +140,7 @@ export default function Home() {
         >
           Ej avklarade
         </button>
-      </div>
+      </fieldset>
 
       <TodoList
         todos={filteredTodos}

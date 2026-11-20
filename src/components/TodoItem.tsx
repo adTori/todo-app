@@ -84,7 +84,10 @@ export default function TodoItem({
             Redigera
           </button>
 
-          <button onClick={() => onRemove(todo.id)}>
+          <button
+            aria-label={`Ta bort ${todo.text}`}
+            onClick={() => onRemove(todo.id)}
+          >
             Ta bort
           </button>
         </>

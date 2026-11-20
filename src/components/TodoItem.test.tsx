@@ -1,3 +1,4 @@
+
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -14,8 +15,9 @@ describe("TodoItem", () => {
     render(
       <TodoItem
         todo={todo}
-        onToggle={() => { }}
-        onRemove={() => { }}
+        onToggle={() => {}}
+        onRemove={() => {}}
+        onUpdate={() => {}}
       />
     );
 
@@ -32,8 +34,9 @@ describe("TodoItem", () => {
     render(
       <TodoItem
         todo={todo}
-        onToggle={() => { }}
-        onRemove={() => { }}
+        onToggle={() => {}}
+        onRemove={() => {}}
+        onUpdate={() => {}}
       />
     );
 
@@ -52,8 +55,9 @@ describe("TodoItem", () => {
     render(
       <TodoItem
         todo={todo}
-        onToggle={() => { }}
-        onRemove={() => { }}
+        onToggle={() => {}}
+        onRemove={() => {}}
+        onUpdate={() => {}}
       />
     );
 
@@ -72,13 +76,14 @@ describe("TodoItem", () => {
     render(
       <TodoItem
         todo={todo}
-        onToggle={() => { }}
-        onRemove={() => { }}
+        onToggle={() => {}}
+        onRemove={() => {}}
+        onUpdate={() => {}}
       />
     );
 
     expect(
-      screen.getByRole("button", { name: "Ta bort" })
+      screen.getByRole("button", { name: "Ta bort Buy groceries" })
     ).toBeInTheDocument();
   });
 
@@ -96,7 +101,8 @@ describe("TodoItem", () => {
       <TodoItem
         todo={todo}
         onToggle={onToggle}
-        onRemove={() => { }}
+        onRemove={() => {}}
+        onUpdate={() => {}}
       />
     );
 
@@ -120,16 +126,16 @@ describe("TodoItem", () => {
     render(
       <TodoItem
         todo={todo}
-        onToggle={() => { }}
+        onToggle={() => {}}
         onRemove={onRemove}
+        onUpdate={() => {}}
       />
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Ta bort" })
+      screen.getByRole("button", { name: "Ta bort Buy groceries" })
     );
 
     expect(onRemove).toHaveBeenCalledWith(1);
   });
-
 });

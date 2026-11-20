@@ -63,7 +63,7 @@ describe("Home page", () => {
     );
 
     const removeButtons = screen.getAllByRole("button", {
-      name: "Ta bort",
+      name: /Ta bort/,
     });
 
     await user.click(removeButtons[removeButtons.length - 1]);

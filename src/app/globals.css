@@ -296,3 +296,58 @@ li button:hover {
   min-width: 85px;
   padding: 10px 16px;
 }
+
+.todo-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.todo-search label {
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.todo-search input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1.5px solid #cbd5ca;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--foreground);
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-search input::placeholder {
+  color: #879188;
+}
+
+.todo-search input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(82, 116, 93, 0.18);
+}
+
+.todo-filters legend {
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
