@@ -67,8 +67,8 @@ export default function Home() {
   }
 
   function completeTodo(id: number) {
-    setTodos(
-      todos.map((todo) =>
+    setTodos(previousTodos =>
+      previousTodos.map((todo) =>
         todo.id === id
           ? { ...todo, completed: !todo.completed }
           : todo
@@ -77,12 +77,14 @@ export default function Home() {
   }
 
   function removeTodo(id: number) {
-    setTodos(todos.filter((todo) => todo.id !== id));
+    setTodos((previousTodos) =>
+      previousTodos.filter((todo) => todo.id !== id)
+    );
   }
 
   function updateTodo(id: number, newText: string) {
-    setTodos(
-      todos.map((todo) =>
+    setTodos(previousTodos =>
+      previousTodos.map((todo) =>
         todo.id === id ? { ...todo, text: newText } : todo
       )
     );
