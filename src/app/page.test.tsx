@@ -368,4 +368,14 @@ describe("Home page", () => {
     expect(screen.getByRole("button", { name: "Avbryt" })).toBeInTheDocument();
   });
 
+  it("should handle invalid data in localStorage", () => {
+    localStorage.setItem("todos", "invalid json");
+
+    expect(() => render(<Home />)).not.toThrow();
+
+    expect(
+      screen.getByRole("heading", { name: "Min Todo-app" })
+    ).toBeInTheDocument();
+  });
+
 });

@@ -20,7 +20,11 @@ export default function Home() {
     const savedTodos = localStorage.getItem("todos");
 
     if (savedTodos) {
-      setTodos(JSON.parse(savedTodos));
+      try {
+        setTodos(JSON.parse(savedTodos));
+      } catch {
+        setTodos([]);
+      }
     }
 
     setIsLoaded(true);
