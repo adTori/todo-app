@@ -37,7 +37,6 @@ main {
   column-gap: 14px;
   row-gap: 24px;
   align-items: center;
-
   max-width: 680px;
   margin: 60px auto;
   padding: 42px;
@@ -243,4 +242,57 @@ li button:hover {
 .todo-text.completed {
   text-decoration: line-through;
   color: var(--muted);
+}
+
+/* Redigeringsläge */
+
+.todo-edit-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-edit-wrapper label {
+  color: var(--primary-hover);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.todo-edit-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 2px solid var(--primary);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--foreground);
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(82, 116, 93, 0.12);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-edit-input:focus {
+  border-color: var(--primary-hover);
+  box-shadow: 0 0 0 4px rgba(82, 116, 93, 0.2);
+}
+
+.todo-edit-hint {
+  color: var(--primary-hover);
+  font-size: 12px;
+}
+
+.todo-edit-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.todo-edit-actions button {
+  min-width: 85px;
+  padding: 10px 16px;
 }

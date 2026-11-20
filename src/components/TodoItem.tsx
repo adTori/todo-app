@@ -1,3 +1,4 @@
+
 import type { Todo } from "@/types/todo";
 import { useState } from "react";
 
@@ -17,67 +18,77 @@ export default function TodoItem({
   const [isEditing, setIsEditing] = useState(false);
   const [editedText, setEditedText] = useState(todo.text);
 
+  function handleSave() {
+    onUpdate(todo.id, editedText);
+    setIsEditing(false);
+  }
+
+  function handleCancel() {
+    setEditedText(todo.text);
+    setIsEditing(false);
+  }
+
   return (
     <li>
       {isEditing ? (
-        <input
-          type="text"
-          aria-label={`Redigera ${todo.text}`}
-          value={editedText}
-          onChange={(event) => setEditedText(event.target.value)}
-        />
+        <div className="todo-edit-wrapper">
+          <label htmlFor={`edit-todo-${todo.id}`}>
+            Redigera {todo.text}
+          </label>
+
+          <input
+            id={`edit-todo-${todo.id}`}
+            className="todo-edit-input"
+            type="text"
+            value={editedText}
+            onChange={(event) => setEditedText(event.target.value)}
+            autoFocus
+          />
+
+          <span className="todo-edit-hint">
+            Skriv din ändring här
+          </span>
+
+          <div className="todo-edit-actions">
+            <button onClick={handleSave}>Spara</button>
+            <button onClick={handleCancel}>Avbryt</button>
+          </div>
+        </div>
       ) : (
-        <span className={todo.completed ? "todo-text completed" : "todo-text"}>
-          {todo.text}
-        </span>
-      )}
-
-      <label className="todo-checkbox">
-        <input
-          type="checkbox"
-          checked={todo.completed}
-          onChange={() => onToggle(todo.id)}
-          aria-label={`Markera ${todo.text} som klar`}
-        />
-        <span className="todo-checkbox-box"></span>
-      </label>
-
-      <button onClick={() => onToggle(todo.id)}>
-        {todo.completed ? "Ångra" : "Markera som klar"}
-      </button>
-
-      {isEditing ? (
         <>
-          <button
-            onClick={() => {
-              onUpdate(todo.id, editedText);
-              setIsEditing(false);
-            }}
-          >
-            Spara
+          <span className={todo.completed ? "todo-text completed" : "todo-text"}>
+            {todo.text}
+          </span>
+
+          <label className="todo-checkbox">
+            <input
+              type="checkbox"
+              checked={todo.completed}
+              onChange={() => onToggle(todo.id)}
+              aria-label={`Markera ${todo.text} som klar`}
+            />
+            <span className="todo-checkbox-box"></span>
+          </label>
+
+          <button onClick={() => onToggle(todo.id)}>
+            {todo.completed ? "Ångra" : "Markera som klar"}
           </button>
 
           <button
+            aria-label={`Redigera ${todo.text}`}
             onClick={() => {
               setEditedText(todo.text);
-              setIsEditing(false);
+              setIsEditing(true);
             }}
           >
-            Avbryt
+            Redigera
+          </button>
+
+          <button onClick={() => onRemove(todo.id)}>
+            Ta bort
           </button>
         </>
-      ) : (
-        <button
-          aria-label={`Redigera ${todo.text}`}
-          onClick={() => setIsEditing(true)}
-        >
-          Redigera
-        </button>
       )}
-
-      <button onClick={() => onRemove(todo.id)}>
-        Ta bort
-      </button>
     </li>
   );
 }
