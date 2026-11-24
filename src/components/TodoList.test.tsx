@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import TodoList from "./TodoList";
 
 describe("TodoList", () => {
@@ -20,8 +20,9 @@ describe("TodoList", () => {
         render(
             <TodoList
                 todos={todos}
-                onToggle={() => { }}
-                onRemove={() => { }}
+                onToggle={() => {}}
+                onRemove={() => {}}
+                onUpdate={() => {}}
             />
         );
 
@@ -51,12 +52,12 @@ describe("TodoList", () => {
         render(
             <TodoList
                 todos={todos}
-                onToggle={() => { }}
-                onRemove={() => { }}
+                onToggle={() => {}}
+                onRemove={() => {}}
+                onUpdate={() => {}}
             />
         );
 
         expect(screen.getAllByRole("listitem")).toHaveLength(3);
     });
-
 });

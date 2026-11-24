@@ -21,12 +21,12 @@ export default function Home() {
 
     if (savedTodos) {
       try {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setTodos(JSON.parse(savedTodos));
       } catch {
         setTodos([]);
       }
     }
-
     setIsLoaded(true);
   }, []);
 
