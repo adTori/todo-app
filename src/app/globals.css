@@ -604,3 +604,27 @@ li button:hover {
 .theme-toggle:hover {
   background: var(--surface-hover);
 }
+
+.app-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 16px;
+  text-align: center;
+  color: var(--subtitle);
+  font-size: 13px;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+.app-footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+}

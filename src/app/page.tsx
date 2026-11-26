@@ -120,83 +120,99 @@ export default function Home() {
   }
 
   return (
-    <main>
-      <div className="app-header">
-        <h1>ToriDo</h1>
+    <>
+      <main>
+        <div className="app-header">
+          <h1>ToriDo</h1>
 
-        <p className="app-subtitle">
-          Din att-göra-lista för vardagen.
-        </p>
+          <p className="app-subtitle">
+            Din att-göra-lista för vardagen.
+          </p>
 
-        <button
-          type="button"
-          className="theme-toggle"
-          onClick={() =>
-            setTheme((currentTheme) =>
-              currentTheme === "light" ? "dark" : "light"
-            )
-          }
-          aria-label={
-            theme === "light"
-              ? "Aktivera mörkt läge"
-              : "Aktivera ljust läge"
-          }
-        >
-          {theme === "light" ? "🌙 Mörkt läge" : "☀️ Ljust läge"}
-        </button>
-      </div>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() =>
+              setTheme((currentTheme) =>
+                currentTheme === "light" ? "dark" : "light"
+              )
+            }
+            aria-label={
+              theme === "light"
+                ? "Aktivera mörkt läge"
+                : "Aktivera ljust läge"
+            }
+          >
+            {theme === "light" ? "🌙 Mörkt läge" : "☀️ Ljust läge"}
+          </button>
+        </div>
 
-      <TodoForm
-        todo={todo}
-        setTodo={setTodo}
-        addTodo={addTodo}
-      />
-
-      <div className="todo-search">
-        <label htmlFor="todo-search">
-          Sök bland dina uppgifter
-        </label>
-
-        <input
-          id="todo-search"
-          type="text"
-          placeholder="Sök efter uppgift..."
-          value={searchText}
-          onChange={(event) => setSearchText(event.target.value)}
+        <TodoForm
+          todo={todo}
+          setTodo={setTodo}
+          addTodo={addTodo}
         />
-      </div>
 
-      <fieldset className="todo-filters">
-        <legend>Filtrera uppgifter</legend>
+        <div className="todo-search">
+          <label htmlFor="todo-search">
+            Sök bland dina uppgifter
+          </label>
 
-        <button
-          className={filter === "all" ? "filter-button active" : "filter-button"}
-          onClick={() => setFilter("all")}
-        >
-          Alla
-        </button>
+          <input
+            id="todo-search"
+            type="text"
+            placeholder="Sök efter uppgift..."
+            value={searchText}
+            onChange={(event) => setSearchText(event.target.value)}
+          />
+        </div>
 
-        <button
-          className={filter === "completed" ? "filter-button active" : "filter-button"}
-          onClick={() => setFilter("completed")}
-        >
-          Avklarade
-        </button>
+        <fieldset className="todo-filters">
+          <legend>Filtrera uppgifter</legend>
 
-        <button
-          className={filter === "active" ? "filter-button active" : "filter-button"}
-          onClick={() => setFilter("active")}
-        >
-          Ej avklarade
-        </button>
-      </fieldset>
+          <button
+            className={filter === "all" ? "filter-button active" : "filter-button"}
+            onClick={() => setFilter("all")}
+          >
+            Alla
+          </button>
 
-      <TodoList
-        todos={filteredTodos}
-        onToggle={completeTodo}
-        onRemove={removeTodo}
-        onUpdate={updateTodo}
-      />
-    </main>
+          <button
+            className={filter === "completed" ? "filter-button active" : "filter-button"}
+            onClick={() => setFilter("completed")}
+          >
+            Avklarade
+          </button>
+
+          <button
+            className={filter === "active" ? "filter-button active" : "filter-button"}
+            onClick={() => setFilter("active")}
+          >
+            Ej avklarade
+          </button>
+        </fieldset>
+
+        <TodoList
+          todos={filteredTodos}
+          onToggle={completeTodo}
+          onRemove={removeTodo}
+          onUpdate={updateTodo}
+        />
+      </main>
+
+      <footer className="app-footer">
+        <p>
+          Skapad av{" "}
+          <a
+            href="https://github.com/adTori"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Victoria Friberg
+          </a>{" "}
+          · 2026
+        </p>
+      </footer>
+    </>
   );
 }
