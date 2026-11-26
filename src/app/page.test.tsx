@@ -42,7 +42,7 @@ describe("Home page", () => {
     );
 
     await user.click(
-      screen.getAllByRole("button", { name: "Markera som klar" })[0]
+      screen.getAllByRole("button", { name: "Klarmarkera" })[0]
     );
 
     expect(screen.getByRole("button", { name: "Ångra" })).toBeInTheDocument();
@@ -136,7 +136,7 @@ describe("Home page", () => {
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
 
     const completeButtons = screen.getAllByRole("button", {
-      name: "Markera som klar",
+      name: "Klarmarkera",
     });
 
     await user.click(completeButtons[0]);
@@ -164,7 +164,7 @@ describe("Home page", () => {
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
 
     const completeButtons = screen.getAllByRole("button", {
-      name: "Markera som klar",
+      name: "Klarmarkera",
     });
 
     await user.click(completeButtons[0]);
@@ -192,7 +192,7 @@ describe("Home page", () => {
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
 
     await user.click(
-      screen.getAllByRole("button", { name: "Markera som klar" })[0]
+      screen.getAllByRole("button", { name: "Klarmarkera" })[0]
     );
 
     await user.click(
@@ -221,7 +221,7 @@ describe("Home page", () => {
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
 
     await user.click(
-      screen.getAllByRole("button", { name: "Markera som klar" })[1]
+      screen.getAllByRole("button", { name: "Klarmarkera" })[1]
     );
 
     const todos = screen.getAllByRole("listitem");

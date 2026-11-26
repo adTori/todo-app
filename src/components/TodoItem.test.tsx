@@ -41,7 +41,7 @@ describe("TodoItem", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "Markera som klar" })
+      screen.getByRole("button", { name: "Klarmarkera" })
     ).toBeInTheDocument();
   });
 
@@ -107,7 +107,7 @@ describe("TodoItem", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Markera som klar" })
+      screen.getByRole("button", { name: "Klarmarkera" })
     );
 
     expect(onToggle).toHaveBeenCalledWith(1);
