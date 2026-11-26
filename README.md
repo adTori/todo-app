@@ -1,10 +1,14 @@
-# Todo App – by Tori
+# ToriDo
 
-A simple and responsive Todo application built with Next.js and TypeScript.
+*Din att-göra-lista för vardagen.*
+
+**Created by [Victoria Friberg](https://github.com/adTori)**
+
+A simple and responsive todo application built with Next.js and TypeScript.
 
 ## Live Demo
 
-[Try the app here](https://todo-by-tori.vercel.app)
+[Try ToriDo](https://todo-by-tori.vercel.app)
 
 ## Features
 
@@ -62,7 +66,7 @@ Start the development server:
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000 in your browser.
 
 ## Deployment
 

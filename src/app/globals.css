@@ -518,3 +518,23 @@ li button:hover {
     font-size: 12px;
   }
 }
+
+.app-header {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.app-header h1 {
+  text-align: center;
+}
+
+.app-subtitle {
+  margin: -8px 0 0;
+  color: #6b796e;
+  font-size: 15px;
+  margin-bottom: 10px;
+}

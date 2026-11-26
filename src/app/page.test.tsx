@@ -374,7 +374,7 @@ describe("Home page", () => {
     expect(() => render(<Home />)).not.toThrow();
 
     expect(
-      screen.getByRole("heading", { name: "Min Todo-app" })
+      screen.getByRole("heading", { name: "ToriDo" })
     ).toBeInTheDocument();
   });
 

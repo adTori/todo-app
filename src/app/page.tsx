@@ -96,7 +96,12 @@ export default function Home() {
 
   return (
     <main>
-      <h1>Min Todo-app</h1>
+      <div className="app-header">
+        <h1>ToriDo</h1>
+        <p className="app-subtitle">
+          Din att-göra-lista för vardagen.
+        </p>
+      </div>
 
       <TodoForm
         todo={todo}
