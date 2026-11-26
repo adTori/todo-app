@@ -113,10 +113,11 @@ main > button:hover {
 ========================= */
 
 .todo-search {
+  grid-column: 1 / -1;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: 100%;
 }
 
 .todo-search label {
@@ -153,7 +154,7 @@ main > button:hover {
 ========================= */
 
 .todo-filters {
-  grid-column: 1;
+  grid-column: 1 / -1;
   width: 100%;
   min-width: 0;
   display: grid;
