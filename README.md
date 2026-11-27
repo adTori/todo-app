@@ -1,6 +1,6 @@
 # ToriDo
 
-*Din att-göra-lista för vardagen.*
+*Din att-göra-lista i vardagen.*
 
 **Created by [Victoria Friberg](https://github.com/adTori)**
 

@@ -15,7 +15,7 @@ describe("Home page", () => {
     render(<Home />);
 
     await user.type(
-      screen.getByPlaceholderText("Skriv en uppgift..."),
+      screen.getByPlaceholderText("Skriv en uppgift.."),
       "Buy groceries"
     );
 
@@ -33,7 +33,7 @@ describe("Home page", () => {
     render(<Home />);
 
     await user.type(
-      screen.getByPlaceholderText("Skriv en uppgift..."),
+      screen.getByPlaceholderText("Skriv en uppgift.."),
       "Buy groceries"
     );
 
@@ -54,7 +54,7 @@ describe("Home page", () => {
     render(<Home />);
 
     await user.type(
-      screen.getByPlaceholderText("Skriv en uppgift..."),
+      screen.getByPlaceholderText("Skriv en uppgift.."),
       "Buy groceries"
     );
 
@@ -105,7 +105,7 @@ describe("Home page", () => {
     render(<Home />);
 
     await user.type(
-      screen.getByPlaceholderText("Skriv en uppgift..."),
+      screen.getByPlaceholderText("Skriv en uppgift.."),
       "Buy groceries"
     );
 
@@ -127,7 +127,7 @@ describe("Home page", () => {
 
     render(<Home />);
 
-    const input = screen.getByPlaceholderText("Skriv en uppgift...");
+    const input = screen.getByPlaceholderText("Skriv en uppgift..");
 
     await user.type(input, "Buy groceries");
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
@@ -155,7 +155,7 @@ describe("Home page", () => {
 
     render(<Home />);
 
-    const input = screen.getByPlaceholderText("Skriv en uppgift...");
+    const input = screen.getByPlaceholderText("Skriv en uppgift..");
 
     await user.type(input, "Buy groceries");
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
@@ -183,7 +183,7 @@ describe("Home page", () => {
 
     render(<Home />);
 
-    const input = screen.getByPlaceholderText("Skriv en uppgift...");
+    const input = screen.getByPlaceholderText("Skriv en uppgift..");
 
     await user.type(input, "Buy groceries");
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
@@ -212,7 +212,7 @@ describe("Home page", () => {
 
     render(<Home />);
 
-    const input = screen.getByPlaceholderText("Skriv en uppgift...");
+    const input = screen.getByPlaceholderText("Skriv en uppgift..");
 
     await user.type(input, "Buy groceries");
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
@@ -234,7 +234,7 @@ describe("Home page", () => {
     render(<Home />);
 
     expect(
-      screen.getByPlaceholderText("Sök efter uppgift...")
+      screen.getByPlaceholderText("Sök efter..")
     ).toBeInTheDocument();
   });
 
@@ -243,7 +243,7 @@ describe("Home page", () => {
 
     render(<Home />);
 
-    const todoInput = screen.getByPlaceholderText("Skriv en uppgift...");
+    const todoInput = screen.getByPlaceholderText("Skriv en uppgift..");
 
     await user.type(todoInput, "Buy groceries");
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
@@ -251,7 +251,7 @@ describe("Home page", () => {
     await user.type(todoInput, "Walk dog");
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
 
-    const searchInput = screen.getByPlaceholderText("Sök efter uppgift...");
+    const searchInput = screen.getByPlaceholderText("Sök efter..");
 
     await user.type(searchInput, "Buy");
 
@@ -264,7 +264,7 @@ describe("Home page", () => {
 
     render(<Home />);
 
-    const input = screen.getByPlaceholderText("Skriv en uppgift...");
+    const input = screen.getByPlaceholderText("Skriv en uppgift..");
 
     await user.type(input, "Buy groceries");
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
@@ -279,7 +279,7 @@ describe("Home page", () => {
 
     render(<Home />);
 
-    const todoInput = screen.getByPlaceholderText("Skriv en uppgift...");
+    const todoInput = screen.getByPlaceholderText("Skriv en uppgift..");
 
     await user.type(todoInput, "Buy groceries");
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
@@ -298,7 +298,7 @@ describe("Home page", () => {
 
     render(<Home />);
 
-    const todoInput = screen.getByPlaceholderText("Skriv en uppgift...");
+    const todoInput = screen.getByPlaceholderText("Skriv en uppgift..");
 
     await user.type(todoInput, "Buy groceries");
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
@@ -325,7 +325,7 @@ describe("Home page", () => {
 
     render(<Home />);
 
-    const todoInput = screen.getByPlaceholderText("Skriv en uppgift...");
+    const todoInput = screen.getByPlaceholderText("Skriv en uppgift..");
 
     await user.type(todoInput, "Buy groceries");
     await user.click(screen.getByRole("button", { name: "Lägg till" }));
@@ -352,7 +352,7 @@ describe("Home page", () => {
 
     render(<Home />);
 
-    const todoInput = screen.getByPlaceholderText("Skriv en uppgift...");
+    const todoInput = screen.getByPlaceholderText("Skriv en uppgift..");
 
     await user.type(todoInput, "Buy groceries");
     await user.click(screen.getByRole("button", { name: "Lägg till" }));

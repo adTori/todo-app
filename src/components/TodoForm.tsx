@@ -22,7 +22,7 @@ export default function TodoForm({
       <input
         id="new-todo"
         type="text"
-        placeholder="Skriv en uppgift..."
+        placeholder="Skriv en uppgift.."
         value={todo}
         onChange={(event) => setTodo(event.target.value)}
       />

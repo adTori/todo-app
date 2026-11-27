@@ -15,7 +15,7 @@ describe("TodoForm", () => {
         );
 
         expect(
-            screen.getByPlaceholderText("Skriv en uppgift...")
+            screen.getByPlaceholderText("Skriv en uppgift..")
         ).toBeInTheDocument();
     });
 
@@ -41,7 +41,7 @@ describe("TodoForm", () => {
         render(<TestForm />);
 
         await user.type(
-            screen.getByPlaceholderText("Skriv en uppgift..."),
+            screen.getByPlaceholderText("Skriv en uppgift.."),
             "Buy groceries"
         );
 

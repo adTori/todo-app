@@ -31,7 +31,7 @@
   --background: #1b251f;
   --foreground: #dce7de;
   --primary: #52745d;
-  --primary-hover: #a3c4aa;
+  --primary-hover: #85a88d;
   --card: #26342b;
   --border: #405047;
   --muted: #a5b2a8;
@@ -108,9 +108,9 @@ main > input {
   width: 100%;
   height: 52px;
   padding: 0 16px;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--search-border);
   border-radius: 12px;
-  background: var(--input-background);
+  background: var(--card);
   color: var(--foreground);
   font-size: 15px;
 }

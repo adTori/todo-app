@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -126,7 +125,7 @@ export default function Home() {
           <h1>ToriDo</h1>
 
           <p className="app-subtitle">
-            Din att-göra-lista för vardagen.
+            Din att-göra-lista i vardagen.
           </p>
 
           <button
@@ -161,7 +160,7 @@ export default function Home() {
           <input
             id="todo-search"
             type="text"
-            placeholder="Sök efter uppgift..."
+            placeholder="Sök efter.."
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
           />
