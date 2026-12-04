@@ -18,7 +18,13 @@ export default function TodoItem({
   const [editedText, setEditedText] = useState(todo.text);
 
   function handleSave() {
-    onUpdate(todo.id, editedText);
+    const trimmedText = editedText.trim();
+
+    if (trimmedText === "") {
+      return;
+    }
+
+    onUpdate(todo.id, trimmedText);
     setIsEditing(false);
   }
 
@@ -49,7 +55,9 @@ export default function TodoItem({
           </span>
 
           <div className="todo-edit-actions">
-            <button onClick={handleSave}>Spara</button>
+            <button onClick={handleSave} disabled={!editedText.trim()}>
+              Spara
+            </button>
             <button onClick={handleCancel}>Avbryt</button>
           </div>
         </div>

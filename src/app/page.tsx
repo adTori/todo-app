@@ -9,6 +9,7 @@ export default function Home() {
   const [todo, setTodo] = useState("");
   const [todos, setTodos] = useState<Todo[]>([]);
   const [filter, setFilter] = useState<"all" | "completed" | "active">("all");
+  const [sortOrder, setSortOrder] = useState<"completed-first" | "active-first">("completed-first");
   const [isLoaded, setIsLoaded] = useState(false);
   const [searchText, setSearchText] = useState("");
 
@@ -76,8 +77,14 @@ export default function Home() {
     })
     .filter((todo) =>
       todo.text.toLowerCase().includes(searchText.toLowerCase())
-    )
-    .sort((a, b) => Number(b.completed) - Number(a.completed));
+  )
+    .sort((a, b) => {
+      if (sortOrder === "completed-first") {
+        return Number(b.completed) - Number(a.completed);
+      }
+
+      return Number(a.completed) - Number(b.completed);
+    });
 
   function addTodo() {
     if (todo.trim() === "") {
@@ -188,6 +195,26 @@ export default function Home() {
             onClick={() => setFilter("active")}
           >
             Ej avklarade
+          </button>
+        </fieldset>
+
+        <fieldset className="todo-filters">
+          <legend>Sortera uppgifter</legend>
+
+          <button
+            type="button"
+            className={sortOrder === "completed-first" ? "filter-button active" : "filter-button"}
+            onClick={() => setSortOrder("completed-first")}
+          >
+            Klara först
+          </button>
+
+          <button
+            type="button"
+            className={sortOrder === "active-first" ? "filter-button active" : "filter-button"}
+            onClick={() => setSortOrder("active-first")}
+          >
+            Oklara först
           </button>
         </fieldset>
 
